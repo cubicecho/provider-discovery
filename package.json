@@ -28,6 +28,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./mdns": {
+      "types": "./dist/mdns.d.ts",
+      "import": "./dist/mdns.js"
     }
   },
   "files": [

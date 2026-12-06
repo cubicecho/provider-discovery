@@ -31,7 +31,7 @@ A provider has a **kind**:
 - `models`: its model ids are models (llm-router).
 - `agents`: its model ids are agents, each run whole on the server (ai-router's `/v1`).
 
-## mDNS convention
+## mDNS convention (version 1)
 
 - Service type `_llm._tcp` (decision 5), one service per endpoint, instance name = the endpoint's display
   name, port = the HTTP port.
@@ -104,8 +104,8 @@ Options weighed:
 
 - [x] Repo scaffold, copied from mcp-discovery (2026-12-05)
 - [x] Settle the service type and how agents are marked (decisions 5 and 6)
-- [ ] TXT record: build and parse
-- [ ] `advertise` / `createAdvertiser`, `findProviders` / `watchProviderEndpoints`, over core
+- [x] TXT record: build and parse
+- [x] `advertise` / `createAdvertiser`, `findProviderEndpoints` / `watchProviderEndpoints`, over core
 - [ ] `discoverProvider(url)`: read the model list, and which entries are agents
 - [ ] `watchProviders`: providers up, changed and down, with a periodic refresh
 - [ ] First publish (manual), then `npm trust` for the release workflow

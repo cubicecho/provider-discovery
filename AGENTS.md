@@ -3,7 +3,8 @@
 `@cubicecho/provider-discovery`: advertise and discover OpenAI-compatible providers (of models or agents) on the LAN.
 mDNS announces each endpoint, and a client reads its model list from the endpoint itself. It serves nothing over HTTP.
 
-**Status:** scaffold. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and 6).
+**Status:** mDNS advertising and finding are in (`./mdns`); reading an endpoint's model list (`discoverProvider`) is
+next. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and 6).
 
 ## Commands
 
@@ -21,6 +22,8 @@ mDNS announces each endpoint, and a client reads its model list from the endpoin
 `prepack` runs `build` and `llms`. `tsconfig.json` checks everything and emits nothing; `tsconfig.build.json` is the
 only config that emits.
 
+`tests/mdns/network.test.ts` uses real multicast. It runs locally and is skipped when `CI=true`.
+
 ## Stack
 
 Node >= 22, ESM only, strict TypeScript, Biome, Vitest. `zod` is a peer dependency, and `bonjour-service` is an
@@ -28,7 +31,9 @@ optional one.
 
 ## Layout
 
-`src/` has one folder per concept, and `tests/` mirrors it. `_agents/docs` holds the pages for agents using the
+`src/` has one folder per concept, and `tests/` mirrors it (`src/mdns/browse.ts` is tested in
+`tests/mdns/browse.test.ts`). There are two entry points, and they are the only files that re-export: `src/index.ts`
+(`.`) and `src/mdns.ts` (`./mdns`). `_agents/docs` holds the pages for agents using the
 package; they ship with it.
 
 What isn't about providers lives in [`@cubicecho/discovery-core`](https://github.com/cubicecho/discovery-core): defaults,
