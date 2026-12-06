@@ -1,6 +1,6 @@
-import { DocumentFetchError, InvalidDocumentError } from '@cubicecho/discovery-core';
+import { DocumentFetchError, InvalidDocumentError, isCredentialsRefusal } from '@cubicecho/discovery-core';
 import { describe, expect, it } from 'vitest';
-import { discoverProvider, isCredentialsRefusal, modelsUrl } from '../../src/client/discover-provider.ts';
+import { discoverProvider, modelsUrl } from '../../src/client/discover-provider.ts';
 
 /**
  * A fetch that answers every request the same way, and remembers what it was asked.

@@ -4,14 +4,14 @@
  * Kept apart from mDNS so it can be driven, and tested, by anything that reports endpoints.
  */
 
-import type { MdnsSettings } from '@cubicecho/discovery-core';
+import { isCredentialsRefusal, type MdnsSettings } from '@cubicecho/discovery-core';
 import {
   createEntryTracker,
   type EntrySource,
   type EntryWatchHandlers,
   type HostRead,
 } from '@cubicecho/discovery-core/mdns';
-import { type DiscoveredProvider, isCredentialsRefusal } from '../client/discover-provider.ts';
+import type { DiscoveredProvider } from '../client/discover-provider.ts';
 import type { ProviderEndpoint } from './browse.ts';
 import type { ProviderKind } from './txt-record.ts';
 

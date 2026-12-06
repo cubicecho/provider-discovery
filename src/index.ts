@@ -16,6 +16,7 @@ export {
   type FetchSettings,
   hostSlug,
   InvalidDocumentError,
+  isCredentialsRefusal,
 } from '@cubicecho/discovery-core';
 
 export {
@@ -23,7 +24,6 @@ export {
   type DiscoveredProvider,
   type DiscoverProviderOptions,
   discoverProvider,
-  isCredentialsRefusal,
   type ModelEntry,
   modelEntrySchema,
   modelsUrl,
