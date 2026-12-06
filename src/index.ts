@@ -1,8 +1,8 @@
 /**
  * Advertise and discover OpenAI-compatible providers on the LAN.
  *
- * Nothing is exported yet: the TXT layout, the service type and how a provider lists its agents are still being
- * decided (`_agents/specs.md`, "Open questions").
+ * Advertising and finding endpoints is the separate `@cubicecho/provider-discovery/mdns` export, which needs the
+ * optional peer dependency bonjour-service. Reading what an endpoint offers (`discoverProvider`) will live here.
  *
  * @packageDocumentation
  */

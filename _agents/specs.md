@@ -31,9 +31,10 @@ A provider has a **kind**:
 - `models`: its model ids are models (llm-router).
 - `agents`: its model ids are agents, each run whole on the server (ai-router's `/v1`).
 
-## mDNS convention (draft, not locked)
+## mDNS convention (version 1)
 
-- One service per endpoint, port = the HTTP port. Service type: to decide (open question 1).
+- Service type `_llm._tcp` (decision 5), one service per endpoint, instance name = the endpoint's display
+  name, port = the HTTP port.
 - TXT keys:
 
 | Key | Example | Meaning |
@@ -53,7 +54,7 @@ A provider has a **kind**:
 1. Browse the service type. Each instance gives a base URL, its kind and its required header names.
 2. `GET <base>/models`, with headers when the caller has them. A 401 or 403 reports the provider with its list
    unknown, as mcp-discovery reports `discovered: null`.
-3. Read which entries are agents (open question 2), and refresh on a timer and when the record changes.
+3. Read which entries are agents (decision 6), and refresh on a timer and when the record changes.
 
 ## Locked decisions
 
@@ -63,16 +64,16 @@ A provider has a **kind**:
 2. **mDNS says where; the endpoint says what.** The TXT record never carries a model list or a header value.
 3. **The library never decides what is public.** A host chooses what its endpoint lists, and to whom.
 4. **What to use stays the watcher's policy.** Anything on a LAN can advertise; a watcher skips its own instance names.
+5. **The service type is `_llm._tcp`** (2026-12-05): short, and names what is found rather than one vendor's API, whose
+   style goes in the TXT `api` key. `llm` is not in IANA's service name registry (checked 2026-12-05); register it
+   if others come to rely on it.
+6. **Agents are marked on `<base>/models`, not listed at a path of their own** (2026-12-05). An entry is an agent when
+   it carries `agent_core: { kind: "agent" }`, the field ai-router already writes and agent-core's slim apps read.
+   `/v1/agents` is not used: OpenAI's Agents API, Mistral, Letta, xAI and LiteLLM each give it another meaning (the
+   research is under "Agents and `/v1/agents`"). Revisit with a vendor path outside `/v1` if an agent ever needs
+   more than a model entry carries.
 
-## Open questions
-
-### 1. The service type
-
-DNS-SD service names are at most 15 characters, and should be registered with IANA if they are to be relied on.
-Candidates: `_ai-provider._tcp`, `_llm._tcp`, `_openai-api._tcp`. Naming the API style (openai) ties the type to
-one protocol; naming the role (provider) leaves room for others, with the style in `api`.
-
-### 2. How a provider says which model ids are agents
+## Agents and `/v1/agents` (research, 2026-12-05)
 
 The first idea was a vendor endpoint, `GET /v1/agents`. Research on 2026-12-05 found that the path is already taken,
 with a different meaning:
@@ -89,9 +90,9 @@ with a different meaning:
   OpenRouter `/api/v1/*`, vLLM and llama.cpp at the root. Open Responses allows extra optional fields, and wants
   added item types prefixed with an implementor slug.
 
-Options:
+Options weighed:
 
-- **(a) Mark agents on `/v1/models` (recommended).** Every client already reads that list, and agents already are
+- **(a) Mark agents on `/v1/models` (chosen, decision 6).** Every client already reads that list, and agents already are
   model ids there. ai-router does this today: each entry carries `agent_core: { kind: "agent", prompt }`. The library
   reads a namespaced field and documents it; the TXT `kind` says up front which kind a provider is.
 - **(b) A vendor path outside `/v1`**, such as `/cubicecho/v1/agents`, with its path named in the TXT record. Only
@@ -102,9 +103,9 @@ Options:
 ## Work list
 
 - [x] Repo scaffold, copied from mcp-discovery (2026-12-05)
-- [ ] Settle open questions 1 and 2
-- [ ] TXT record: build and parse
-- [ ] `advertise` / `createAdvertiser`, `findProviders` / `watchProviderEndpoints`, over core
+- [x] Settle the service type and how agents are marked (decisions 5 and 6)
+- [x] TXT record: build and parse
+- [x] `advertise` / `createAdvertiser`, `findProviderEndpoints` / `watchProviderEndpoints`, over core
 - [ ] `discoverProvider(url)`: read the model list, and which entries are agents
 - [ ] `watchProviders`: providers up, changed and down, with a periodic refresh
 - [ ] First publish (manual), then `npm trust` for the release workflow

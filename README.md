@@ -5,7 +5,7 @@
 Find the OpenAI-compatible endpoints on your network: model routers such as llm-router, and agent hosts such as
 ai-router. Each endpoint announces itself over mDNS, and a client reads what it offers from the endpoint itself.
 
-**Work in progress:** nothing is exported yet. The design is in
+**Work in progress:** advertising and finding endpoints work; reading what they offer is next. The design is in
 [`_agents/specs.md`](https://github.com/cubicecho/provider-discovery/blob/main/_agents/specs.md).
 
 ## Install
@@ -18,6 +18,7 @@ npm install bonjour-service   # for advertising and browsing
 ## For agents
 
 - [Install](https://github.com/cubicecho/provider-discovery/blob/main/_agents/docs/01-install.md)
+- [mDNS](https://github.com/cubicecho/provider-discovery/blob/main/_agents/docs/mdns.md): advertising and finding endpoints
 - [Every export](https://cdn.jsdelivr.net/npm/@cubicecho/provider-discovery/llms.txt), as `llms.txt`
 - [Design decisions](https://github.com/cubicecho/provider-discovery/blob/main/_agents/specs.md)
 
