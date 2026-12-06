@@ -2,13 +2,7 @@
  * Asking an OpenAI-compatible endpoint what it offers: its model list, and which entries are agents.
  */
 
-import {
-  DocumentFetchError,
-  type FetchOptions,
-  type FetchSettings,
-  fetchJson,
-  parseDocument,
-} from '@cubicecho/discovery-core';
+import { type FetchOptions, type FetchSettings, fetchJson, parseDocument } from '@cubicecho/discovery-core';
 import { z } from 'zod';
 
 /** The field an agent's model entry carries, as ai-router writes it and agent-core's slim apps read it. */
@@ -22,15 +16,6 @@ const JSON_ACCEPT = 'application/json';
 
 /** The model list's path, relative to the base URL. */
 const MODELS_PATH = 'models';
-
-/** HTTP 401 Unauthorized. */
-const HTTP_UNAUTHORIZED = 401;
-
-/** HTTP 403 Forbidden. */
-const HTTP_FORBIDDEN = 403;
-
-/** HTTP statuses with which an endpoint says it wants credentials before it lists anything. */
-const CREDENTIALS_STATUSES: ReadonlySet<number> = new Set([HTTP_UNAUTHORIZED, HTTP_FORBIDDEN]);
 
 /** One entry on an OpenAI model list; only the fields read here are checked, and every other field is kept. */
 export const modelEntrySchema = z.looseObject({
@@ -114,7 +99,7 @@ function toModel(value: unknown): ProviderModel | null {
  * @param [options] - Headers to send (a key, when the endpoint needs one), abort signal and fetch implementation.
  * @returns Its models, each marked when it is an agent.
  * @throws {@link DocumentFetchError} On a network failure, timeout, oversized body or error status; a 401 or 403
- * means it wants credentials (`isCredentialsRefusal`).
+ * means it wants credentials (`isCredentialsRefusal`, from discovery-core).
  * @throws {@link InvalidDocumentError} If the answer is not JSON or has no `data` array.
  *
  * @remarks
@@ -131,14 +116,4 @@ export async function discoverProvider(
   const list = parseDocument(modelListSchema, body, 'model list', url);
   const models = list.data.map(toModel).filter((model) => model !== null);
   return { url: baseUrl, models };
-}
-
-/**
- * Whether `discoverProvider` failed because the endpoint wants credentials before it lists anything.
- *
- * @param error - What `discoverProvider` threw.
- * @returns True for a `DocumentFetchError` with status 401 or 403.
- */
-export function isCredentialsRefusal(error: unknown): boolean {
-  return error instanceof DocumentFetchError && CREDENTIALS_STATUSES.has(error.status ?? 0);
 }

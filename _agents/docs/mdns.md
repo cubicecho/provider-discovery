@@ -29,15 +29,16 @@ process.on('SIGTERM', () => advertisement.stop());
 
 ### Behind a setting
 
-`createAdvertiser` keeps the announcement in step with a setting that can change while the process runs. Call
-`sync()` after the setting changes and `close()` on shutdown.
+`createAdvertiser` keeps one announcement per endpoint in step with a setting, and with a list of endpoints, that can
+change while the process runs. An endpoint whose options change is announced again; the others are left alone. Call
+`sync()` after either changes and `close()` on shutdown.
 
 ```ts
 import { createAdvertiser } from '@cubicecho/provider-discovery/mdns';
 
 const advertiser = createAdvertiser({
   isWanted: () => settings.lanDiscovery,
-  options: () => ({ name: 'Models on nas', port: settings.port }),
+  endpoints: () => [{ name: 'Models on nas', port: settings.port }],
   log: console.info,
 });
 await advertiser.sync();
