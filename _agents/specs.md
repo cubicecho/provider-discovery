@@ -107,6 +107,6 @@ Options weighed:
 - [x] TXT record: build and parse
 - [x] `advertise` / `createAdvertiser`, `findProviderEndpoints` / `watchProviderEndpoints`, over core
 - [x] `discoverProvider(url)`: read the model list, and which entries are agents
-- [ ] `watchProviders`: providers up, changed and down, with a periodic refresh
+- [x] `watchProviders`: providers up, changed and down, with a periodic refresh, and `headersFor` for keys
 - [ ] First publish (manual), then `npm trust` for the release workflow
 - [ ] llm-router and ai-router advertise; ai-router watches

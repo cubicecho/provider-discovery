@@ -28,6 +28,14 @@ export {
   watchProviderEndpoints,
 } from './mdns/browse.ts';
 export {
+  createProviderTracker,
+  type LanProvider,
+  type ProviderConnection,
+  type ProviderReader,
+  type ProviderTracker,
+  type ProviderWatchHandlers,
+} from './mdns/provider-tracker.ts';
+export {
   API_OPENAI_CHAT,
   buildTxtRecord,
   DEFAULT_BASE_PATH,
@@ -38,3 +46,4 @@ export {
   type ProviderTxtRecord,
   parseTxtRecord,
 } from './mdns/txt-record.ts';
+export { type ProviderWatch, type ProviderWatchOptions, watchProviders } from './mdns/watch-providers.ts';
