@@ -3,7 +3,7 @@
 `@cubicecho/provider-discovery`: advertise and discover OpenAI-compatible providers (of models or agents) on the LAN.
 mDNS announces each endpoint, and a client reads its model list from the endpoint itself. It serves nothing over HTTP.
 
-**Status:** scaffold. The service type, the TXT layout and how agents are marked are still open; nothing is exported.
+**Status:** scaffold. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and 6).
 
 ## Commands
 
