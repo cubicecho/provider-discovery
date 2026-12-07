@@ -76,3 +76,4 @@ browses should skip its own instance names.
 | `headers` | `Authorization` | Comma-separated names of headers the endpoint needs |
 
 `buildTxtRecord` and `parseTxtRecord` read and write it, for a host that announces through another responder.
+`parseTxtRecord` takes a `DecodedTxt`, the record as bonjour-service decodes it, with every value unchecked.
