@@ -13,6 +13,7 @@ export {
   type Advertisement,
   type Advertiser,
   assertInstanceName,
+  type DecodedTxt,
   type FoundService,
   fitInstanceName,
 } from '@cubicecho/discovery-core/mdns';

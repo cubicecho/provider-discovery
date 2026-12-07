@@ -11,6 +11,7 @@ import {
   KIND_MODELS,
   PROVIDER_SERVICE_TYPE,
   type ProviderKind,
+  type ProviderTxtRecord,
 } from './txt-record.ts';
 
 /** What to advertise. */
@@ -60,6 +61,23 @@ export interface AdvertiseOptions {
 }
 
 /**
+ * What an endpoint's TXT record holds, with defaults filled in for whatever its options leave out.
+ *
+ * @param options - The endpoint's options.
+ * @returns Its base path, TLS flag, API styles, kind and required header names.
+ */
+export function announcedRecord(options: AdvertiseOptions): ProviderTxtRecord {
+  const {
+    path = DEFAULT_BASE_PATH,
+    tls = false,
+    apis = [API_OPENAI_CHAT],
+    kind = KIND_MODELS,
+    requiredHeaders = [],
+  } = options;
+  return { path, tls, apis, kind, requiredHeaders };
+}
+
+/**
  * Advertises an OpenAI-compatible endpoint as `_llm._tcp`, resolving once the announcement has gone out.
  *
  * @param options - The instance name, port, base path, API styles, kind and required headers.
@@ -77,19 +95,8 @@ export async function advertise(
   options: AdvertiseOptions,
   overrides: Partial<MdnsSettings> = {},
 ): Promise<Advertisement> {
-  const {
-    name,
-    port,
-    path = DEFAULT_BASE_PATH,
-    tls = false,
-    apis = [API_OPENAI_CHAT],
-    kind = KIND_MODELS,
-    requiredHeaders = [],
-  } = options;
+  const { name, port, host, onError } = options;
   assertInstanceName(name);
-  const txt = buildTxtRecord({ path, tls, apis, kind, requiredHeaders });
-  return advertiseService(
-    { type: PROVIDER_SERVICE_TYPE, name, port, txt, host: options.host, onError: options.onError },
-    overrides,
-  );
+  const txt = buildTxtRecord(announcedRecord(options));
+  return advertiseService({ type: PROVIDER_SERVICE_TYPE, name, port, txt, host, onError }, overrides);
 }

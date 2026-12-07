@@ -8,8 +8,7 @@ import {
   createEndpointsAdvertiser,
   type EndpointsAdvertiserDeps,
 } from '@cubicecho/discovery-core/mdns';
-import { type AdvertiseOptions, advertise } from './advertise.ts';
-import { API_OPENAI_CHAT, DEFAULT_BASE_PATH, KIND_MODELS } from './txt-record.ts';
+import { type AdvertiseOptions, advertise, announcedRecord } from './advertise.ts';
 
 /** What the advertiser needs from its host. */
 export interface AdvertiserDeps extends Omit<EndpointsAdvertiserDeps<AdvertiseOptions>, 'fingerprint' | 'start'> {
@@ -28,15 +27,8 @@ export interface AdvertiserDeps extends Omit<EndpointsAdvertiserDeps<AdvertiseOp
  * @returns The fields that go into the announcement, defaults filled in and lists sorted, as JSON.
  */
 function fingerprintOf(endpoint: AdvertiseOptions): string {
-  const {
-    port,
-    path = DEFAULT_BASE_PATH,
-    tls = false,
-    apis = [API_OPENAI_CHAT],
-    kind = KIND_MODELS,
-    requiredHeaders = [],
-    host = null,
-  } = endpoint;
+  const { path, tls, apis, kind, requiredHeaders } = announcedRecord(endpoint);
+  const { port, host = null } = endpoint;
   return JSON.stringify([port, path, tls, [...apis].sort(), kind, [...requiredHeaders].sort(), host]);
 }
 

@@ -32,7 +32,7 @@ function deferred<T>() {
 async function startAgentHost(key: string) {
   const server = createServer((request, response) => {
     const isAuthorized = request.headers.authorization === `Bearer ${key}`;
-    if (isAuthorized === false) {
+    if (!isAuthorized) {
       response.writeHead(401).end();
       return;
     }

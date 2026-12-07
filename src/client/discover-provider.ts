@@ -78,7 +78,7 @@ export function modelsUrl(baseUrl: string): string {
  */
 function toModel(value: unknown): ProviderModel | null {
   const parsed = modelEntrySchema.safeParse(value);
-  if (parsed.success === false) {
+  if (!parsed.success) {
     return null;
   }
   const entry = parsed.data;
