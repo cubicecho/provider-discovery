@@ -5,7 +5,8 @@ It sits beside [`@cubicecho/mcp-discovery`](https://github.com/cubicecho/mcp-dis
 servers, and [`@cubicecho/graphql-mdns-discovery`](https://github.com/cubicecho/graphql-mdns-discovery). All three are
 built on [`@cubicecho/discovery-core`](https://github.com/cubicecho/discovery-core), which owns the mDNS plumbing.
 
-The first users are llm-router (a provider of models) and ai-router (whose `/v1` is a provider of agents).
+The first users are llm-router (a provider of models) and agent-router (whose `/v1` is a provider of agents).
+When this was written that `/v1` was ai-router's; it moved to agent-router when ai-router became a UI over the routers.
 
 ## Why its own package (decided 2026-12-05)
 
@@ -29,7 +30,7 @@ so the announcement is ours, like mcp-discovery's TXT layout.
 A provider has a **kind**:
 
 - `models`: its model ids are models (llm-router).
-- `agents`: its model ids are agents, each run whole on the server (ai-router's `/v1`).
+- `agents`: its model ids are agents, each run whole on the server (agent-router's `/v1`).
 
 ## mDNS convention (version 1)
 
@@ -68,7 +69,8 @@ A provider has a **kind**:
    style goes in the TXT `api` key. `llm` is not in IANA's service name registry (checked 2026-12-05); register it
    if others come to rely on it.
 6. **Agents are marked on `<base>/models`, not listed at a path of their own** (2026-12-05). An entry is an agent when
-   it carries `agent_core: { kind: "agent" }`, the field ai-router already writes and agent-core's slim apps read.
+   it carries `agent_core: { kind: "agent" }`, the field agent-router writes (ai-router did, when this was decided)
+   and agent-core's slim apps read.
    `/v1/agents` is not used: OpenAI's Agents API, Mistral, Letta, xAI and LiteLLM each give it another meaning (the
    research is under "Agents and `/v1/agents`"). Revisit with a vendor path outside `/v1` if an agent ever needs
    more than a model entry carries.
@@ -109,4 +111,7 @@ Options weighed:
 - [x] `discoverProvider(url)`: read the model list, and which entries are agents
 - [x] `watchProviders`: providers up, changed and down, with a periodic refresh, and `headersFor` for keys
 - [x] First publish of 0.1.0 (manual, 2026-12-07), then `npm trust` for the release workflow
-- [ ] llm-router and ai-router advertise; ai-router watches
+- [ ] server-kit's `createLanAdvertiser` announces `_llm._tcp` (cubicecho/server-kit#81)
+- [ ] llm-router announces `/v1` as `models` and offers providers it finds (cubicecho/llm-router#37)
+- [ ] agent-router announces `/v1` as `agents` (cubicecho/agent-router#35)
+- [ ] ai-router shows the providers llm-router finds (cubicecho/ai-router#109)

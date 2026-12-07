@@ -33,7 +33,13 @@ describe('discoverProvider', () => {
       object: 'list',
       data: [
         { id: 'qwen3', object: 'model', owned_by: 'llm-router', context_length: 32_768 },
-        { id: 'helper', object: 'model', owned_by: 'ai-router', agent_core: { kind: 'agent', prompt: [] }, extra: 1 },
+        {
+          id: 'helper',
+          object: 'model',
+          owned_by: 'agent-router',
+          agent_core: { kind: 'agent', prompt: [] },
+          extra: 1,
+        },
       ],
     });
     const discovered = await discoverProvider(base, {}, { fetch, headers: { Authorization: 'Bearer k' } });
@@ -41,7 +47,7 @@ describe('discoverProvider', () => {
     expect(discovered.url).toBe(base);
     expect(discovered.models).toMatchObject([
       { id: 'qwen3', isAgent: false, ownedBy: 'llm-router', contextLength: 32_768 },
-      { id: 'helper', isAgent: true, ownedBy: 'ai-router', contextLength: null, entry: { extra: 1 } },
+      { id: 'helper', isAgent: true, ownedBy: 'agent-router', contextLength: null, entry: { extra: 1 } },
     ]);
     expect(seen[0]?.url).toBe(`${base}/models`);
     expect(seen[0]?.headers.get('authorization')).toBe('Bearer k');

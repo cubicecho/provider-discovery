@@ -18,7 +18,7 @@ Each `ProviderModel` has:
 | Field | From the entry |
 | --- | --- |
 | `id` | `id`: what to send as `model` |
-| `isAgent` | `agent_core: { kind: "agent" }`, the mark ai-router writes |
+| `isAgent` | `agent_core: { kind: "agent" }`, the mark agent-router writes |
 | `ownedBy` | `owned_by`, or null |
 | `contextLength` | `context_length`, or null |
 | `entry` | the whole entry, every field kept |
@@ -27,7 +27,7 @@ An entry without a string `id` is left out; the rest of the list still reads.
 
 ## Agents are marked, not listed apart
 
-An agent host such as ai-router lists its agents on `/models`, because they are model ids a chat completion takes.
+An agent host such as agent-router lists its agents on `/models`, because they are model ids a chat completion takes.
 There is no `/v1/agents`: OpenAI, Mistral, Letta, xAI and LiteLLM already use that path for something else. An mDNS
 announcement's `kind` says ahead of the fetch whether an endpoint holds agents.
 
