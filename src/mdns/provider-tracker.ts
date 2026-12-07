@@ -4,7 +4,7 @@
  * Kept apart from mDNS so it can be driven, and tested, by anything that reports endpoints.
  */
 
-import { isCredentialsRefusal, type MdnsSettings } from '@cubicecho/discovery-core';
+import { isCredentialsRefusal, type MdnsSettings, toError } from '@cubicecho/discovery-core';
 import {
   createEntryTracker,
   type EntrySource,
@@ -89,8 +89,7 @@ export function providerSource(readProvider: ProviderReader): EntrySource<Provid
         if (isCredentialsRefusal(error)) {
           return { entries: [lanProvider(endpoint, null)], failures: [] };
         }
-        const failure = error instanceof Error ? error : new Error(String(error));
-        return { entries: [], failures: [failure], isFailed: () => true };
+        return { entries: [], failures: [toError(error)], isFailed: () => true };
       }
     },
     keyOf: (provider) => provider.key,
