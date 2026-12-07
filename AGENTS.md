@@ -62,5 +62,6 @@ errors, bounded fetching (`fetchText`) and all the mDNS plumbing. Its sibling fo
 
 ## Pointers
 
-**Read [`_agents/specs.md`](_agents/specs.md) before changing behaviour.** The generic rules are in the
+**Read [`_agents/specs.md`](_agents/specs.md) before changing behaviour.** The concepts and their names are in
+[`_agents/domain-model.md`](_agents/domain-model.md); keep it current with any change to them. The generic rules are in the
 `cubicecho_typescript`, `coding-standards` and `agent-docs-standards` skills.
