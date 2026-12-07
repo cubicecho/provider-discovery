@@ -1,5 +1,4 @@
 import { createServer } from 'node:http';
-import type { AddressInfo } from 'node:net';
 import { describe, expect, it } from 'vitest';
 import { advertise } from '../../src/mdns/advertise.ts';
 import { findProviderEndpoints, type ProviderEndpoint, watchProviderEndpoints } from '../../src/mdns/browse.ts';
@@ -40,7 +39,12 @@ async function startAgentHost(key: string) {
     response.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(body));
   });
   await new Promise<void>((listening) => server.listen(0, '0.0.0.0', listening));
-  const { port } = server.address() as AddressInfo;
+  const address = server.address();
+  const isListeningOnPort = typeof address === 'object' && address !== null;
+  if (!isListeningOnPort) {
+    throw new Error(`The agent host should listen on a TCP port, but its address is ${String(address)}`);
+  }
+  const { port } = address;
   return { port, close: () => new Promise<void>((closed) => server.close(() => closed())) };
 }
 
