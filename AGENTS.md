@@ -4,7 +4,9 @@
 mDNS announces each endpoint, and a client reads its model list from the endpoint itself. It serves nothing over HTTP.
 
 **Status:** advertising and finding (`./mdns`), reading an endpoint's model list (`discoverProvider`) and watching
-providers (`watchProviders`) are in. Next: the first publish, then llm-router and ai-router adopt it. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and 6).
+providers (`watchProviders`) are in, and 0.1.0 is on npm; releases publish from `release.yml` by trusted publishing. Next:
+llm-router and ai-router adopt it. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and
+6).
 
 ## Commands
 

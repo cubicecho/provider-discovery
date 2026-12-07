@@ -108,5 +108,5 @@ Options weighed:
 - [x] `advertise` / `createAdvertiser`, `findProviderEndpoints` / `watchProviderEndpoints`, over core
 - [x] `discoverProvider(url)`: read the model list, and which entries are agents
 - [x] `watchProviders`: providers up, changed and down, with a periodic refresh, and `headersFor` for keys
-- [ ] First publish (manual), then `npm trust` for the release workflow
+- [x] First publish of 0.1.0 (manual, 2026-12-07), then `npm trust` for the release workflow
 - [ ] llm-router and ai-router advertise; ai-router watches
