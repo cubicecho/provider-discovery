@@ -34,6 +34,9 @@
       },
       "suspicious": {
         "noExplicitAny": "error"
+      },
+      "nursery": {
+        "useNullishCoalescing": "error"
       }
     }
   },
@@ -41,6 +44,47 @@
     {
       "includes": ["tests/**"],
       "linter": { "rules": { "style": { "noMagicNumbers": "off" } } }
+    },
+    {
+      "includes": ["src/**", "!src/mdns/**", "!src/mdns.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "bonjour-service": "An optional peer dependency: reach mDNS through @cubicecho/discovery-core/mdns, from src/mdns/ only.",
+                  "@cubicecho/discovery-core/mdns": "It loads bonjour-service, an optional peer dependency: import it from src/mdns/ only, so the `.` entry loads without it."
+                },
+                "patterns": [
+                  {
+                    "group": ["**/mdns/**", "**/mdns.ts"],
+                    "message": "Nothing reachable from src/index.ts imports mdns/: the `.` entry must load without bonjour-service."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/mdns/**", "src/mdns.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "bonjour-service": "Reach mDNS through @cubicecho/discovery-core/mdns, which shares the process's one responder."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   ],
   "javascript": {
