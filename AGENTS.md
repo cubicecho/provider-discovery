@@ -5,7 +5,7 @@ mDNS announces each endpoint, and a client reads its model list from the endpoin
 
 **Status:** advertising and finding (`./mdns`), reading an endpoint's model list (`discoverProvider`) and watching
 providers (`watchProviders`) are in, and 0.1.0 is on npm; releases publish from `release.yml` by trusted publishing. Next:
-llm-router and ai-router adopt it. Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and
+llm-router and agent-router announce their `/v1`, through server-kit (cubicecho/server-kit#81). Service type `_llm._tcp`; agents are marked on `/models` (specs, decisions 5 and
 6).
 
 ## Commands

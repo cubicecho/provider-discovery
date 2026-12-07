@@ -33,7 +33,7 @@ and nothing outside `mdns/` imports it, so the `.` entry loads without bonjour-s
 
 | Actor | Is | Reaches the system through | May change |
 | --- | --- | --- | --- |
-| Host | A process that serves an OpenAI-compatible API, such as llm-router or ai-router | `advertise`, `createAdvertiser`; its own `/models` answers the reads | Its own advertisements, and what its list shows to whom |
+| Host | A process that serves an OpenAI-compatible API, such as llm-router or agent-router | `advertise`, `createAdvertiser`; its own `/models` answers the reads | Its own advertisements, and what its list shows to whom |
 | Client | A process that looks for providers, such as a chat app choosing models | `discoverProvider`, `watchProviders`, `createProviderTracker` | Nothing on the host. Only what it keeps for itself, and which headers it reads a list with |
 | The LAN | Anything else on the network | mDNS announcements and HTTP answers | Whatever it announces. Nothing it says is trusted: every record and answer is validated and every fetch is bounded |
 

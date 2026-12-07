@@ -36,7 +36,7 @@ A `LanProvider` has:
 
 ## Keys
 
-An endpoint that needs a key (every ai-router `/v1` does) answers 401 to a read without one. It is still reported,
+An endpoint that needs a key (every agent-router `/v1` does) answers 401 to a read without one. It is still reported,
 with `discovered: null`, so a UI can show it as "found, needs a key" and name the headers from
 `connection.requiredHeaders`. Once the user gives one, return it from `headersFor`: it is asked on every read, so the
 next refresh (or `watch.refresh()`) lists the provider's models and reports it again.

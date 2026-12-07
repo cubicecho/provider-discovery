@@ -5,7 +5,7 @@
 import { type FetchOptions, type FetchSettings, fetchJson, parseDocument } from '@cubicecho/discovery-core';
 import { z } from 'zod';
 
-/** The field an agent's model entry carries, as ai-router writes it and agent-core's slim apps read it. */
+/** The field an agent's model entry carries, as agent-router writes it and agent-core's slim apps read it. */
 export const AGENT_CORE_FIELD = 'agent_core';
 
 /** The `kind` under `agent_core` that marks an entry as an agent. */

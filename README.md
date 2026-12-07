@@ -3,10 +3,9 @@
 # @cubicecho/provider-discovery
 
 Find the OpenAI-compatible endpoints on your network: model routers such as llm-router, and agent hosts such as
-ai-router. Each endpoint announces itself over mDNS, and a client reads what it offers from the endpoint itself.
+agent-router. Each endpoint announces itself over mDNS, and a client reads what it offers from the endpoint itself.
 
-**Not yet published.** Advertising, finding, reading and watching providers all work. The design is in
-[`_agents/specs.md`](https://github.com/cubicecho/provider-discovery/blob/main/_agents/specs.md).
+The design is in [`_agents/specs.md`](https://github.com/cubicecho/provider-discovery/blob/main/_agents/specs.md).
 
 ## Install
 
