@@ -10,6 +10,7 @@ import {
   assertHeaderNames,
   assertLocalPaths,
   assertTxtNames,
+  type DecodedTxt,
   FLAG_ON,
   HEADER_NAME_PATTERN,
   readTxtFlag,
@@ -104,7 +105,7 @@ export function buildTxtRecord(record: ProviderTxtRecord): Record<string, string
  * @param txt - The decoded record.
  * @returns `KIND_AGENTS` when it says so, otherwise `KIND_MODELS`, including for a kind this version doesn't know.
  */
-function readKind(txt: Readonly<Record<string, unknown>> | undefined): ProviderKind {
+function readKind(txt: DecodedTxt | undefined): ProviderKind {
   return txt?.[TxtKey.Kind] === KIND_AGENTS ? KIND_AGENTS : KIND_MODELS;
 }
 
@@ -115,7 +116,7 @@ function readKind(txt: Readonly<Record<string, unknown>> | undefined): ProviderK
  * @returns Where the API is and what it speaks, holds and needs; `DEFAULT_BASE_PATH`, `openai-chat`, models and no
  * headers when unstated.
  */
-export function parseTxtRecord(txt: Readonly<Record<string, unknown>> | undefined): ProviderTxtRecord {
+export function parseTxtRecord(txt: DecodedTxt | undefined): ProviderTxtRecord {
   const apis = readTxtList(txt, TxtKey.Api, API_NAME);
   return {
     path: readTxtPath(txt, TxtKey.Path, DEFAULT_BASE_PATH),
